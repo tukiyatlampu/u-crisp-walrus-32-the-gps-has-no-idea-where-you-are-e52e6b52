@@ -1,0 +1,64 @@
+SolAPI trace — gpt-6.1-sol Mode MAX (xhigh / 65536 / temp 0.1 / stream)
+Helper: python3 ~/workspace/custom-connectors/custom.solapi/bin/solapi.py chat --message-file <prompt>
+Result: HTTP 200, model gpt-6.1-sol, finish_reason stop.
+
+=== PROMPT SENT ===
+You are gpt-6.1-sol in Mode MAX, acting first as a comedy writer, then as the harshest make.fun pairwise judge.
+
+BOUNTY: "The GPS Has No Idea Where You Are" ($2, ~3,108 submissions, deadline 2026-12-08T11:20:00Z).
+Brief: exactly ONE line of dialogue spoken by a GPS voice to a driver who is truly lost. A pairwise judge picks the funnier line. Comedy from situation: calm-cheerful navigation voice, confidently wrong turns, cheerful rerouting moments after a missed exit. One line a GPS could plausibly say, funny on first read.
+Hard gate: 1-200 characters, single line, not whitespace only. Target 100-160 characters.
+
+WINNING PATTERNS from postmortems (apply all):
+- Counted scene beats metaphor: concrete numbers (distances, counts of reroutes/exits/U-turns, minutes added) + a worsening second beat.
+- Invert the stock GPS cliché, never ship plain "recalculating" or plain "you have arrived" without a counted twist.
+- A second voice/department ratifying the absurdity works (e.g. the GPS citing its own confidence %, a "scenic route" department, traffic team).
+- Every beat must follow internal logic; the second beat must escalate, not be a random add-on.
+- Spend the character budget: 100-160 chars holding scene + count + twist. Too short = screened out.
+- Plausible GPS phrasing: distances, "in 300 metres", "take the next exit", ETA language. The joke must survive being read aloud in a calm sat-nav voice.
+
+TASK:
+1. Write 8 candidate lines, each from a DIFFERENT angle. Suggested angles (use these or better): (a) cheerful reroute count after missed exits, (b) confidence percentage collapsing but voice unchanged, (c) ETA growing absurdly while "faster route found", (d) U-turn instruction repeated with escalating count, (e) arrival announced at a wrong counted location, (f) GPS asking the driver / outsourcing navigation, (g) scenic-route rebrand of being lost with counted detour, (h) GPS giving up politely / suggesting a new destination. Each candidate: exact line in quotes + character count.
+2. Judge all 8 as the harshest pairwise judge against ~3,100 rival entries: honest score 1-100 each, one-line reason, flag any cliché or logic hole. Do not inflate: a generic GPS joke scores 40-55; only a counted, escalating, first-read-funny line earns 75+.
+3. Pick the winner, revise it once to fix its weakest point (keep 100-160 chars, single line), give the FINAL line + exact character count, and re-score it honestly with a one-line justification.
+4. Also give one backup line (second place, revised if needed) with count and score.
+
+Output format: CANDIDATES (numbered), JUDGING (scores), FINAL LINE, BACKUP LINE. Be concise but complete.
+
+=== RESPONSE (content) ===
+CANDIDATES (counts exclude enclosing quotation marks)
+
+1. "You have missed six exits. That's absolutely fine. The next is in 80 miles, which gives me time to learn how to mean that." — 122 characters
+2. "In 300 metres, turn left. Confidence has fallen from 99% to 1%. Our voice team has rounded that up to absolutely certain." — 121 characters
+3. "Faster route found. It adds 23 hours. I've hidden the date on your ETA so you can focus on the hour we've saved." — 112 characters
+4. "In 100 metres, make your twelfth U-turn. The man at the bus stop has started timing us. Your last lap was a personal best." — 122 characters
+5. "You have arrived at Terminal 3. The man in the dressing gown says it's his garage. Our maps team has rejected his fourth appeal." — 128 characters
+6. "In 300 metres, ask a pedestrian for directions. Please mute me first; I've already corrected three locals about where they live." — 128 characters
+7. "In 200 metres, pass the same cow for the sixth time. Our scenic route team has assigned her six names to keep the tour fresh." — 125 characters
+8. "In 200 metres, pull into the estate agent's. After 12 reroutes, buying a house here is now the quickest way to get you home." — 124 characters
+
+JUDGING
+
+1. 78/100 — Six missed exits become an 80-mile penalty; the reassurance callback lands, although the irritated GPS persona is familiar.
+2. 65/100 — The percentage collapse is clear, but cheerful corporate spin is familiar and "rounding" supplies little surprise.
+3. 79/100 — Hiding the date makes the 23-hour "saving" coherent; the clock arithmetic costs a beat before the laugh.
+4. 73/100 — Twelve U-turns becoming a timed event creates a scene, but the racing metaphor makes "personal best" predictable.
+5. 84/100 — Vivid garage/terminal mismatch, escalated by a fourth rejected appeal; "says" slightly undersells the GPS's certainty.
+6. 82/100 — Needing help after correcting three locals about their own homes exposes its arrogance; "corrected" makes the punch slightly indirect.
+7. 76/100 — Six names for one cow neatly disguises repeated failure; the scenic-route excuse remains a familiar premise.
+8. 70/100 — Concrete estate-agent instruction, but the ending resembles "you live here now"; twelve reroutes barely earns the house-buying leap.
+
+FINAL LINE
+
+"You have arrived at Terminal 3. The man in the dressing gown claims this is his garage. Our maps team has rejected his fourth appeal."
+
+133 characters · 85/100 · Candidate 5, revised. "Claims" makes the GPS actively dismiss the owner's evidence; the fourth rejected appeal gives its mistake an escalating history.
+
+BACKUP LINE
+
+"In 300 metres, ask a local for directions. Please mute me first; I've already told three people they're wrong about where they live."
+
+132 characters · 83/100 · Candidate 6, revised. The explicit accusation lands more directly than "corrected," though it lacks the winner's visual scene.
+
+=== VERIFICATION ===
+Final line character count verified locally: 133 chars / 133 bytes UTF-8.
